@@ -9,11 +9,6 @@ var current_ammo = 30
 
 var is_crouching : bool = false
 
-#Head bob variable.
-const BOB_FREQ = 2.0
-const BOB_AMP = 0.08
-var t_bob = 0.0
-
 #Fov variables.
 var BASE_FOV = 60
 const FOV_CHANGE = 1.5
@@ -23,7 +18,10 @@ var bullets = load("res://scenes/bullet.tscn")
 var instance
 
 @export var SPEED_DEFAULT : float = 5.0
+@export var SPEED_SPRINTING : float = 8.0
 @export var SPEED_CROUCH : float = 2.0
+@export var ACCELERATION : float = 0.1
+@export var DECELERATION : float = 0.25
 @export var max_ammo = 120
 @export var health = 100.0
 @export var animation_player : AnimationPlayer
@@ -103,18 +101,14 @@ func _physics_process(delta: float) -> void:
 	var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if is_on_floor():
 		if direction:
-			velocity.x = direction.x * speed
-			velocity.z = direction.z * speed
+			velocity.x = lerp(velocity.x, direction.x * speed, ACCELERATION)
+			velocity.z = lerp(velocity.z, direction.z * speed, ACCELERATION)
 		else:
-			velocity.x = move_toward(velocity.x, 0.0, 40.0 * delta)#lerp(velocity.x, 0.0, delta * 40.0)
-			velocity.z = move_toward(velocity.z, 0.0, 40.0 * delta)#lerp(velocity.z, 0.0, delta * 40.0)
+			velocity.x = move_toward(velocity.x, 0.0, DECELERATION)#move_toward(velocity.x, 0.0, 40.0 * delta)
+			velocity.z = move_toward(velocity.z, 0.0, DECELERATION)#move_toward(velocity.z, 0.0, 40.0 * delta)
 	else:
 		velocity.x = lerp(velocity.x, direction.x * speed, delta * 3.0)
 		velocity.z = lerp(velocity.z, direction.z * speed, delta * 3.0)
-	
-#Head bob.
-	t_bob += delta * velocity.length() * float(is_on_floor())
-	camera.transform.origin = _headbob(t_bob)
 	
 # FOV.
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
@@ -131,12 +125,6 @@ func _physics_process(delta: float) -> void:
 			get_tree().root.add_child(instance)
 	
 	move_and_slide()
-
-func _headbob(time) -> Vector3:
-	var pos = Vector3.ZERO
-	pos.y = sin(time * BOB_FREQ) * BOB_AMP
-	pos.x = cos(time * BOB_FREQ / 2) * BOB_AMP
-	return pos
 
 func toggle_crouch():
 	if is_crouching == true and crouch_shapecast.is_colliding() == false:

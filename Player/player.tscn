@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://rkgo8ti5267o" path="res://scripts/state_machine.gd" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://5r8kgjjog43w" path="res://scripts/IdlePlayerState.gd" id="7_vtle1"]
 [ext_resource type="Script" uid="uid://kf8b7hbb7jie" path="res://Player/WalkingPlayerState.gd" id="8_od3ui"]
+[ext_resource type="Script" uid="uid://b7px6fsybh2qy" path="res://Player/SprintingPlayerState.gd" id="9_00tjw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qws4c"]
 
@@ -54,6 +55,77 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector3(0, 1.5, 0)]
 }
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Head:position:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_00tjw"]
+resource_name = "Walking"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 3, 3, 3, 3),
+"points": PackedFloat32Array(0.015, -0.2500514, -2.609034e-05, 0.27549642, 2.8745271e-05, 0, -0.26666665, 2.2182021e-05, 0.26666665, -2.2182021e-05, -0.015, -0.20000005, -9.544287e-05, 0.20000005, 9.544287e-05, 0, -0.29999995, -2.2182021e-05, 0.29999995, 2.2182021e-05, 0.015, -0.26666665, -5.1076524e-05, 0.26666665, 5.1076524e-05),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 0, 2, 0),
+"points": PackedFloat32Array(1.5, -0.2252075, -0.004787124, 0.13333334, 0.0028342009, 1.6, -0.16676416, -7.7292796e-05, 0.16666669, 7.724762e-05, 1.4999669, -0.23333335, 0.00496006, 0.23333335, 0.0042768717, 1.6, -0.16666663, 0.00015556812, 0.16666663, -0.00015556812, 1.4998065, -0.16666663, 0.0062590837, 0.20000005, 0.0001603365),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.083333336, 0, 0.083333336, 0, 0, -0.16666667, 0, 0, 0, 0, -0.083333336, 0, 0.083333336, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
 
 [sub_resource type="Animation" id="Animation_fhl08"]
 resource_name = "crouch"
@@ -97,6 +169,7 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vtle1"]
 _data = {
 &"RESET": SubResource("Animation_k53q1"),
+&"Walking": SubResource("Animation_00tjw"),
 &"crouch": SubResource("Animation_fhl08")
 }
 
@@ -235,10 +308,17 @@ layout_mode = 2
 script = ExtResource("6_fhl08")
 CURRENT_STATE = NodePath("IdlePlayerState")
 
-[node name="IdlePlayerState" type="Node" parent="PlayerStateMachine" unique_id=1031326751]
+[node name="IdlePlayerState" type="Node" parent="PlayerStateMachine" unique_id=1031326751 node_paths=PackedStringArray("ANIMATION")]
 script = ExtResource("7_vtle1")
+ANIMATION = NodePath("../../AnimationPlayer")
 
-[node name="WalkingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=204645354]
+[node name="WalkingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=204645354 node_paths=PackedStringArray("ANIMATION")]
 script = ExtResource("8_od3ui")
+ANIMATION = NodePath("../../AnimationPlayer")
+
+[node name="SprintingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=1705431083 node_paths=PackedStringArray("ANIMATION")]
+script = ExtResource("9_00tjw")
+ANIMATION = NodePath("../../AnimationPlayer")
+metadata/_custom_type_script = "uid://b5d8kysd0dsvi"
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

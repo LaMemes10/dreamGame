@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://bnk505wxng748" path="res://Player/player.tscn" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://c4wavi24cmu6o" path="res://enemies/enemy.tscn" id="2_rwgxs"]
+[ext_resource type="Texture2D" uid="uid://l0texy7v1dy3" path="res://debugTextures/512x512/Gray/Prototype_Grid_Gray_06-512x512.png" id="3_4mrxx"]
+[ext_resource type="Texture2D" uid="uid://c0s3ve3cefuvv" path="res://debugTextures/512x512/Blue/Prototype_Grid_Blue_06-512x512.png" id="4_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://cj72v638hk8gl" path="res://debugTextures/512x512/Red/Prototype_Grid_Red_07-512x512.png" id="5_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://c7iu2v6ns6rg0" path="res://debugTextures/512x512/Green/Prototype_Grid_Green_10-512x512.png" id="6_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://dbm4ertc4la5m" path="res://debugTextures/512x512/Magenta/Prototype_Grid_Magenta_07-512x512.png" id="7_q5onr"]
+[ext_resource type="Texture2D" uid="uid://c7kxyks5607r3" path="res://debugTextures/512x512/Yellow/Prototype_Grid_Yellow_07-512x512.png" id="8_jhx03"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n2agi"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -20,11 +26,20 @@ vertices = PackedVector3Array(-14.41879, 3.2763338, -14.829808, 14.83121, 3.5263
 polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 0), PackedInt32Array(0, 4, 3), PackedInt32Array(8, 7, 6), PackedInt32Array(6, 9, 8), PackedInt32Array(8, 9, 11), PackedInt32Array(8, 11, 10), PackedInt32Array(14, 13, 12), PackedInt32Array(7, 8, 12), PackedInt32Array(12, 8, 15), PackedInt32Array(12, 15, 14), PackedInt32Array(19, 13, 16), PackedInt32Array(16, 13, 17), PackedInt32Array(17, 13, 14), PackedInt32Array(17, 14, 18), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 9), PackedInt32Array(9, 22, 21), PackedInt32Array(9, 21, 11), PackedInt32Array(20, 19, 23), PackedInt32Array(23, 19, 16), PackedInt32Array(24, 17, 18), PackedInt32Array(24, 18, 25), PackedInt32Array(25, 18, 26), PackedInt32Array(26, 18, 27), PackedInt32Array(28, 25, 26), PackedInt32Array(28, 26, 22), PackedInt32Array(22, 26, 21), PackedInt32Array(21, 26, 29)]
 agent_radius = 0.3
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o8fc1"]
+albedo_texture = ExtResource("3_4mrxx")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnsk1"]
 albedo_color = Color(0.8988624, 0.4781397, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xo05s"]
+albedo_texture = ExtResource("4_7r4gi")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qws4c"]
 albedo_color = Color(0, 0, 0.5647059, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dss4m"]
+albedo_texture = ExtResource("5_w7kh3")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q1lh8"]
 albedo_color = Color(0.7921569, 0, 0, 1)
@@ -38,6 +53,9 @@ albedo_color = Color(0.7921569, 0, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rl0ii"]
 albedo_color = Color(0.7921569, 0, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t5mc"]
+albedo_texture = ExtResource("6_e3hyu")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l8h54"]
 albedo_color = Color(0, 0.5058824, 0, 1)
 
@@ -47,8 +65,14 @@ material = SubResource("StandardMaterial3D_l8h54")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_552j8"]
 points = PackedVector3Array(-1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lakw3"]
+albedo_texture = ExtResource("7_q5onr")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3c7e1"]
 albedo_color = Color(1, 0.14901961, 0.9372549, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pm21f"]
+albedo_texture = ExtResource("8_jhx03")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q2uph"]
 albedo_color = Color(0.75686276, 0.89411765, 0.13725491, 1)
@@ -74,16 +98,19 @@ player_path = NodePath("../../Player")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=307066639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+material_override = SubResource("StandardMaterial3D_o8fc1")
 use_collision = true
 material = SubResource("StandardMaterial3D_nnsk1")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1967926962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0331874, 0.50010633, -2.5020208)
+material_override = SubResource("StandardMaterial3D_xo05s")
 use_collision = true
 material = SubResource("StandardMaterial3D_qws4c")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1215987815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.883567, 1.2983398, -0.1081543)
+material_override = SubResource("StandardMaterial3D_dss4m")
 use_collision = true
 size = Vector3(1, 3.5966797, 30.70996)
 material = SubResource("StandardMaterial3D_q1lh8")
@@ -105,6 +132,7 @@ material = SubResource("StandardMaterial3D_rl0ii")
 
 [node name="floor" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=466930305]
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_7t5mc")
 mesh = SubResource("PlaneMesh_6el2b")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/floor" unique_id=6134834]
@@ -114,12 +142,14 @@ shape = SubResource("ConvexPolygonShape3D_552j8")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1714677572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.287, 1.25, 0)
+material_override = SubResource("StandardMaterial3D_lakw3")
 use_collision = true
 size = Vector3(6, 0.5, 4)
 material = SubResource("StandardMaterial3D_3c7e1")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1855756623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.287, 1, 6.16)
+material_override = SubResource("StandardMaterial3D_pm21f")
 use_collision = true
 size = Vector3(6, 0.5, 4)
 material = SubResource("StandardMaterial3D_q2uph")

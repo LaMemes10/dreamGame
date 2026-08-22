@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcexav6aydk0n"]
 
 [ext_resource type="Script" uid="uid://05fin60atnmw" path="res://scenes/mainMenu.gd" id="1_3d1i7"]
-[ext_resource type="Texture2D" uid="uid://cuq1e8rnk2ev8" path="res://icon.svg" id="1_qkhwq"]
+[ext_resource type="Texture2D" uid="uid://cuq1e8rnk2ev8" path="res://debugTextures/icon.svg" id="1_qkhwq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q1lh8"]
 texture = ExtResource("1_qkhwq")
