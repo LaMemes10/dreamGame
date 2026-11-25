@@ -5,10 +5,11 @@
 [ext_resource type="Script" uid="uid://b3ny67g5ary4l" path="res://scripts/reticle.gd" id="3_btcbx"]
 [ext_resource type="Theme" uid="uid://ctr008efhm4vp" path="res://themes/debug.tres" id="4_k53q1"]
 [ext_resource type="Script" uid="uid://e12lpvg34srd" path="res://scripts/debug.gd" id="5_fhl08"]
-[ext_resource type="Script" uid="uid://rkgo8ti5267o" path="res://scripts/state_machine.gd" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://rkgo8ti5267o" path="res://scripts/state_machine.gd" id="6_x3vf3"]
 [ext_resource type="Script" uid="uid://5r8kgjjog43w" path="res://scripts/IdlePlayerState.gd" id="7_vtle1"]
 [ext_resource type="Script" uid="uid://kf8b7hbb7jie" path="res://Player/WalkingPlayerState.gd" id="8_od3ui"]
 [ext_resource type="Script" uid="uid://b7px6fsybh2qy" path="res://Player/SprintingPlayerState.gd" id="9_00tjw"]
+[ext_resource type="Script" uid="uid://bm2edudaehwl6" path="res://Player/CrouchingPlayerState.gd" id="9_x3vf3"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qws4c"]
 
@@ -197,12 +198,13 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[node name="Player" type="CharacterBody3D" unique_id=1452038489 node_paths=PackedStringArray("animation_player", "crouch_shapecast")]
+[node name="Player" type="CharacterBody3D" unique_id=1452038489 node_paths=PackedStringArray("animation_player", "CROUCH_SHAPECAST")]
 script = ExtResource("1_cyojo")
 animation_player = NodePath("AnimationPlayer")
-crouch_shapecast = NodePath("ShapeCast3D")
+CROUCH_SHAPECAST = NodePath("ShapeCast3D")
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=1038813889]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("SphereShape3D_qws4c")
 target_position = Vector3(0, 0.5, 0)
@@ -304,21 +306,20 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PlayerStateMachine" type="Node" parent="." unique_id=1079084804 node_paths=PackedStringArray("CURRENT_STATE")]
-script = ExtResource("6_fhl08")
-CURRENT_STATE = NodePath("IdlePlayerState")
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=1079084804]
+script = ExtResource("6_x3vf3")
 
-[node name="IdlePlayerState" type="Node" parent="PlayerStateMachine" unique_id=1031326751 node_paths=PackedStringArray("ANIMATION")]
+[node name="IdlePlayerState" type="Node" parent="PlayerStateMachine" unique_id=1031326751]
 script = ExtResource("7_vtle1")
-ANIMATION = NodePath("../../AnimationPlayer")
 
-[node name="WalkingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=204645354 node_paths=PackedStringArray("ANIMATION")]
+[node name="WalkingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=204645354]
 script = ExtResource("8_od3ui")
-ANIMATION = NodePath("../../AnimationPlayer")
 
-[node name="SprintingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=1705431083 node_paths=PackedStringArray("ANIMATION")]
+[node name="SprintingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=1705431083]
 script = ExtResource("9_00tjw")
-ANIMATION = NodePath("../../AnimationPlayer")
 metadata/_custom_type_script = "uid://b5d8kysd0dsvi"
+
+[node name="CrouchingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=1843322582]
+script = ExtResource("9_x3vf3")
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

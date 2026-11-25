@@ -11,9 +11,12 @@ func _ready():
 			states[child.name] = child
 			child.transition.connect(on_child_transition)
 		else:
-			push_warning("State machine contains incompatibel child node")
+			push_warning("State machine contains incompatible child node")
 			
-		CURRENT_STATE.enter()
+	await owner.ready
+	if CURRENT_STATE == null:
+		CURRENT_STATE = $IdlePlayerState
+	CURRENT_STATE.enter()
 
 func _process(delta):
 	CURRENT_STATE.update(delta)
@@ -27,7 +30,7 @@ func on_child_transition(new_state_name: StringName) -> void:
 	if new_state != null:
 		if new_state != CURRENT_STATE:
 			CURRENT_STATE.exit()
-			new_state.enter()
 			CURRENT_STATE = new_state
+			new_state.enter()
 	else:
 		push_warning("State does not exist")
