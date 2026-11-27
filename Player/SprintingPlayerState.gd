@@ -1,13 +1,17 @@
 class_name SprintingPlayerState extends PlayerMovementState
 
-#@export var ANIMATION : AnimationPlayer
 @export var SPEED : float = 5.0
 @export var ACCELERATION : float = 0.1
 @export var DECELERATION : float = 0.25
 @export var TOP_ANIM_SPEED : float = 1.6
 
 func enter() -> void:
-	ANIMATION.play("sprint", 0.5, 1.0)
+	if ANIMATION.is_playing() and ANIMATION.current_animation == "jumpEnd":
+		await ANIMATION.animation_finished
+		ANIMATION.play("sprint", 0.5, 1.0)
+	else:
+		ANIMATION.play("sprint", 0.5, 1.0)
+
 
 func update(delta):
 	PLAYER.update_gravity(delta)
@@ -18,6 +22,9 @@ func update(delta):
 	
 	if Input.is_action_just_released("sprint"):
 		transition.emit("WalkingPlayerState")
+	
+	if Input.is_action_just_pressed("jump") and PLAYER.is_on_floor():
+		transition.emit("JumpingPlayerState")
 
 func set_animation_speed(spd) -> void:
 	var alpha = remap(spd, 0.0, SPEED, 0.0, 1.0)

@@ -1,13 +1,16 @@
 class_name WalkingPlayerState extends PlayerMovementState
 
-#@export var ANIMATION : AnimationPlayer
 @export var SPEED : float = 3.0
 @export var ACCELERATION : float = 0.1
 @export var DECELERATION : float = 0.25
 @export var TOP_ANIM_SPEED : float = 2.2
 
 func enter() -> void:
-	ANIMATION.play("Walking", -1.0, 1.0)
+	if ANIMATION.is_playing() and ANIMATION.current_animation == "jumpEnd":
+		await ANIMATION.animation_finished
+		ANIMATION.play("Walking", -1.0, 1.0)
+	else:
+		ANIMATION.play("Walking", -1.0, 1.0)
 
 func exit() -> void:
 	ANIMATION.speed_scale = 1.0
@@ -27,6 +30,9 @@ func update(delta):
 		
 	if PLAYER.velocity.length() == 0.0:
 		transition.emit("IdlePlayerState")
+	
+	if Input.is_action_just_pressed("jump") and PLAYER.is_on_floor():
+		transition.emit("JumpingPlayerState")
 
 func set_animation_speed(spd):
 	var alpha = remap(spd, 0.0, SPEED, 0.0, 1.0)

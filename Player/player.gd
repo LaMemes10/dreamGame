@@ -65,10 +65,6 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and is_crouching == false:
-		velocity.y = JUMP_VELOCITY
 
 # FOV.
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)

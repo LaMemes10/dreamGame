@@ -1,13 +1,15 @@
 class_name IdlePlayerState extends PlayerMovementState
 
-#@export var ANIMATION : AnimationPlayer
-
 @export var SPEED : float = 5.0
 @export var ACCELERATION : float = 0.1
 @export var DECELERATION : float = 0.25
 
 func enter() -> void:
-	ANIMATION.pause()
+	if ANIMATION.is_playing() and ANIMATION.current_animation == "jumpEnd":
+		await ANIMATION.animation_finished
+		ANIMATION.pause()
+	else:
+		ANIMATION.pause()
 
 func update(delta):
 	PLAYER.update_gravity(delta)
@@ -19,3 +21,6 @@ func update(delta):
 	
 	if PLAYER.velocity.length() > 0.0 and PLAYER.is_on_floor():
 		transition.emit("WalkingPlayerState")
+	
+	if Input.is_action_just_pressed("jump") and PLAYER.is_on_floor():
+		transition.emit("JumpingPlayerState")
