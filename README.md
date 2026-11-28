@@ -2,5 +2,5 @@
 
 Weapon Models:
 
-Rich46
-https://rich46.itch.io/lowpoly-weapon-pack
+3dmodelscc0
+https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack
