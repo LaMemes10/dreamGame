@@ -147,6 +147,13 @@ use_collision = true
 size = Vector3(6, 0.5, 4)
 material = SubResource("StandardMaterial3D_3c7e1")
 
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=517293540]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, -0.99999994, -0.5, 0.8660254, 0, 0.8660254, 0.5, -4.3711385e-08, 0.020736217, 2.6450415, -4.6086664)
+material_override = SubResource("StandardMaterial3D_lakw3")
+use_collision = true
+size = Vector3(6, 0.5, 4)
+material = SubResource("StandardMaterial3D_3c7e1")
+
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1855756623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.287, 1, 6.16)
 material_override = SubResource("StandardMaterial3D_pm21f")

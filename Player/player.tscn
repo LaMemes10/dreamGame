@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://b7px6fsybh2qy" path="res://Player/SprintingPlayerState.gd" id="9_00tjw"]
 [ext_resource type="Script" uid="uid://bm2edudaehwl6" path="res://Player/CrouchingPlayerState.gd" id="9_x3vf3"]
 [ext_resource type="Script" uid="uid://cbtocpw4kiog7" path="res://Player/JumpingPlayerState.gd" id="11_apopc"]
+[ext_resource type="Script" uid="uid://c6hngeu0t0qfj" path="res://Player/FallingPlayerState.gd" id="12_5htga"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qws4c"]
 
@@ -300,7 +301,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1303548182]
 
-[node name="Wep_AK47" parent="Head/Camera3D" unique_id=686137945 instance=ExtResource("2_4ntmi")]
+[node name="WeaponRig" type="Node3D" parent="Head/Camera3D" unique_id=1440854139]
+
+[node name="Wep_AK47" parent="Head/Camera3D/WeaponRig" unique_id=686137945 instance=ExtResource("2_4ntmi")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.45940602, -0.39218533, -0.47334754)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1087154656]
@@ -400,5 +403,8 @@ script = ExtResource("9_x3vf3")
 
 [node name="JumpingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=2068765179]
 script = ExtResource("11_apopc")
+
+[node name="FallingPlayerState" type="Node" parent="PlayerStateMachine" unique_id=1845039174]
+script = ExtResource("12_5htga")
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

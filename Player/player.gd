@@ -42,9 +42,6 @@ func _ready() -> void:
 	#Add crouch check shapecast collision for CharacterBody3D node.
 	CROUCH_SHAPECAST.add_exception($".")
 
-func _damage(damage: float) -> void:
-	health -= damage
-
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -70,16 +67,7 @@ func _physics_process(delta: float) -> void:
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
 	var target_fov = BASE_FOV + (FOV_CHANGE * velocity_clamped)
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
-	
-#Shooting.
-	if Input.is_action_pressed("shoot"):
-		if !gun_anim.is_playing():
-			gun_anim.play("shoot")
-			instance = bullets.instantiate()
-			instance.position = gun_barrel.global_position
-			instance.transform.basis = gun_barrel.global_transform.basis
-			get_tree().root.add_child(instance)
-	
+
 	move_and_slide()
 
 func update_gravity(delta) -> void:
