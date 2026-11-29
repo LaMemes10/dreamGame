@@ -7,5 +7,7 @@
 script = ExtResource("1_qoo4l")
 name = &"crowbar"
 position = Vector3(0.18, -0.185, -0.2)
+idle_sway_adjustment = 100.0
+idle_sway_rotation_strength = 300.0
 model_scene = ExtResource("1_u7aup")
 metadata/_custom_type_script = "uid://c06k1qtpgx5qh"
