@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cc6bxyw7gikpf"]
+
+[ext_resource type="PackedScene" uid="uid://ckdgedydg2k18" path="res://assets/melees/Crowbar/Crowbar.fbx" id="1_u0gdu"]
+[ext_resource type="Texture2D" uid="uid://b7kbksi5a04cr" path="res://assets/melees/Crowbar/Crowbar_Base_Color.png" id="2_ivyqv"]
+[ext_resource type="Texture2D" uid="uid://brxjdjhvpp7m8" path="res://assets/melees/Crowbar/Crowbar_Height.png" id="3_6semg"]
+[ext_resource type="Texture2D" uid="uid://514r0lef20lt" path="res://assets/melees/Crowbar/Crowbar_Metallic.png" id="4_1thj8"]
+[ext_resource type="Texture2D" uid="uid://b36uu0qha5nvr" path="res://assets/melees/Crowbar/Crowbar_Normal.png" id="5_akjf4"]
+[ext_resource type="Texture2D" uid="uid://bmvvjxttpk4kl" path="res://assets/melees/Crowbar/Crowbar_Roughness.png" id="6_4tcj4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5htga"]
+albedo_texture = ExtResource("2_ivyqv")
+metallic = 1.0
+metallic_texture = ExtResource("4_1thj8")
+roughness_texture = ExtResource("6_4tcj4")
+normal_enabled = true
+normal_texture = ExtResource("5_akjf4")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_6semg")
+use_z_clip_scale = true
+z_clip_scale = 0.9
+use_fov_override = true
+
+[node name="Crowbar" unique_id=1405696838 instance=ExtResource("1_u0gdu")]
+
+[node name="Crowbar" parent="." index="0" unique_id=628018749]
+transform = Transform3D(-1, 1.509958e-07, 6.600236e-15, 0, -4.371139e-08, 1, 1.509958e-07, 1, 4.371139e-08, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_5htga")

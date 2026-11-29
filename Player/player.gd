@@ -26,8 +26,6 @@ var instance
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
-@onready var gun_anim = $Head/Camera3D/Wep_AK47/AnimationPlayer
-@onready var gun_barrel = $Head/Camera3D/Wep_AK47/RayCast3D
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 

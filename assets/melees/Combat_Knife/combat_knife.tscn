@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bp531ot0ntggp"]
+
+[ext_resource type="PackedScene" uid="uid://cacwknwi1xrxa" path="res://assets/melees/Combat_Knife/Combat_Knife.fbx" id="1_1o8oa"]
+[ext_resource type="Texture2D" uid="uid://d1k40lancd5n8" path="res://assets/melees/Combat_Knife/Combat_Knife_Base_Color.png" id="2_knwlf"]
+[ext_resource type="Texture2D" uid="uid://wm8yl70au0gv" path="res://assets/melees/Combat_Knife/Combat_Knife_Height.png" id="3_ck20v"]
+[ext_resource type="Texture2D" uid="uid://bhcixft3tb6cp" path="res://assets/melees/Combat_Knife/Combat_Knife_Metallic.png" id="4_hloyv"]
+[ext_resource type="Texture2D" uid="uid://cn2vnx00p5hb2" path="res://assets/melees/Combat_Knife/Combat_Knife_Normal.png" id="5_h26qi"]
+[ext_resource type="Texture2D" uid="uid://b72elol458iip" path="res://assets/melees/Combat_Knife/Combat_Knife_Roughness.png" id="6_3hs1o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivyqv"]
+albedo_texture = ExtResource("2_knwlf")
+metallic = 1.0
+metallic_texture = ExtResource("4_hloyv")
+roughness_texture = ExtResource("6_3hs1o")
+normal_enabled = true
+normal_texture = ExtResource("5_h26qi")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_ck20v")
+
+[node name="Combat_Knife" unique_id=959513805 instance=ExtResource("1_1o8oa")]
+
+[node name="Combat_Knife" parent="." index="0" unique_id=1529490955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_ivyqv")

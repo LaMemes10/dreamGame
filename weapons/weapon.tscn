@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://lxplhraqd4qy"]
+
+[ext_resource type="Script" uid="uid://cqvja52v3e0yy" path="res://scripts/initiate_weapon.gd" id="1_rma5x"]
+[ext_resource type="Script" uid="uid://c06k1qtpgx5qh" path="res://weapons/Weapons.gd" id="2_pxh0k"]
+
+[sub_resource type="Resource" id="Resource_p5o4e"]
+script = ExtResource("2_pxh0k")
+metadata/_custom_type_script = "uid://c06k1qtpgx5qh"
+
+[node name="Weapon" type="Node3D" unique_id=1796965343]
+script = ExtResource("1_rma5x")
+WEAPON_TYPE = SubResource("Resource_p5o4e")
+
+[node name="WeaponModel" type="Node3D" parent="." unique_id=1862654051]
+unique_name_in_owner = true
+
+[node name="WeaponShadow" type="Node3D" parent="." unique_id=699177866]
+unique_name_in_owner = true

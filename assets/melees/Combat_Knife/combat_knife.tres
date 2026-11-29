@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Weapons" format=3 uid="uid://vefulvpubbxm"]
+
+[ext_resource type="PackedScene" uid="uid://bp531ot0ntggp" path="res://assets/melees/Combat_Knife/combat_knife.tscn" id="1_755c1"]
+[ext_resource type="Script" uid="uid://c06k1qtpgx5qh" path="res://weapons/Weapons.gd" id="1_i117v"]
+
+[resource]
+script = ExtResource("1_i117v")
+name = &"combat_knife"
+position = Vector3(0.18, -0.05, -0.2)
+rotation = Vector3(0, -90, 0)
+model_scene = ExtResource("1_755c1")
+metadata/_custom_type_script = "uid://c06k1qtpgx5qh"
