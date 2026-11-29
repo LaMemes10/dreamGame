@@ -18,3 +18,6 @@ func update(delta)-> void:
 	if PLAYER.is_on_floor():
 		ANIMATION.play("jumpEnd")
 		transition.emit("IdlePlayerState")
+	
+	if PLAYER.velocity.y < -4.5 and !PLAYER.is_on_floor():
+		transition.emit("FallingPlayerState")

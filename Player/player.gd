@@ -11,10 +11,6 @@ var is_crouching : bool = false
 var BASE_FOV = 60
 const FOV_CHANGE = 1.5
 
-#Bullets.
-var bullets = load("res://scenes/bullet.tscn")
-var instance
-
 @export var SPEED : float = 5.0
 @export var ACCELERATION : float = 0.1
 @export var DECELERATION : float = 0.25
